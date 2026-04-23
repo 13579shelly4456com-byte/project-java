@@ -1,0 +1,76 @@
+//package g
+
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;
+import java.util.ArrayList;
+import Space_Invader.GamePanel;
+
+
+
+
+// 1. 設定遊戲環境 [cite: 39]
+public class Space_Invader extends JFrame {
+    public Space_Invader() {
+        this.setTitle("星際大戰 Space Invaders"); // 設定遊戲標題 [cite: 6]
+        this.setSize(800, 600); // 設定遊戲窗口大小 [cite: 65]
+        this.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // [cite: 66]
+        this.add(new GamePanel()); // 創建一個窗口，添加畫布 [cite: 40, 41, 67]
+        this.setVisible(true); // [cite: 68]
+    }
+
+    public static void main(String[] args) {
+        new Space_Invader(); // [cite: 70-72]
+    }
+}
+
+// 射擊器類別 [cite: 84-85, 88-102]
+class Shooter {
+    int x, y;
+    final int width = 50, height = 20; // 射擊器寬度與高度 [cite: 90]
+    public Shooter(int x, int y) {
+        this.x = x; // [cite: 92]
+        this.y = y; // [cite: 93]
+    }
+    public void move(int dx) {
+        x += dx; // 用戶按下左右鍵時移動 [cite: 85, 96]
+    }
+    public void draw(Graphics g) {
+        g.setColor(Color.BLUE); // [cite: 99]
+        g.fillRect(x, y, width, height); // [cite: 100]
+    }
+}
+
+// 子彈類別 [cite: 103-117]
+class Bullet {
+    int x, y;
+    final int speed = 10; // 控制子彈的移動速度 [cite: 105]
+    public Bullet(int x, int y) {
+        this.x = x; // [cite: 107]
+        this.y = y; // [cite: 108]
+    }
+    public void update() {
+        y -= speed; // 每次遊戲迭代都向上移動一定距離 [cite: 86, 111]
+    }
+    public void draw(Graphics g) {
+        g.setColor(Color.WHITE); // [cite: 114]
+        g.fillRect(x, y, 5, 10); // [cite: 115]
+    }
+}
+
+// 外星人類別 
+class Alien {
+    int x, y;
+    final int width = 40, height = 40;
+    public Alien(int x, int y) {
+        this.x = x;
+        this.y = y;
+    }
+    public void move(int direction) {
+        x += direction * 2; // 控制移動速度
+    }
+    public void draw(Graphics g) {
+        g.setColor(Color.RED);
+        g.fillRect(x, y, width, height);
+    }
+}
